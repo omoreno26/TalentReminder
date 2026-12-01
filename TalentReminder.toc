@@ -1,4 +1,4 @@
-## Interface: 120100, 120105
+## Interface: 120105, 120107
 ## Title: Talent Reminder
 ## Notes: Shows configurable talent reminders when entering selected instances or during dungeon/raid Ready Checks, displays your loot specialization when opening the Great Vault, and adds quick specialization-switch buttons to the talent window.
 ## Notes-esES: Muestra recordatorios de talentos configurables al entrar en instancias seleccionadas o al hacer Ready Check en mazmorras y bandas, muestra la especialización de botín al abrir la Gran Cámara y añade botones para cambiar rápidamente de especialización en la ventana de talentos.
