@@ -30,7 +30,7 @@ En las opciones hay un desplegable **Expansiones** con los siguientes grupos:
 - Todas
 - Mundo
 - Contenido antiguo
-- Midnight (expansión actual)
+- Expansión actual
 - Temporada actual
 
 **Todas** activa o desactiva todos los grupos, incluido Mundo y Temporada actual.
@@ -204,7 +204,7 @@ The settings contain an **Expansions** dropdown with these groups:
 - All
 - World
 - Legacy Content
-- Midnight (current expansion)
+- Current expansion
 - Current Season
 
 **All** enables or disables every group, including World and Current Season.
