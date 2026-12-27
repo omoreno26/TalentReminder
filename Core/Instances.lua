@@ -330,6 +330,21 @@ TR.Instances.ByExpansion = {
         [2987] = true, -- La Gruta Mareal
         [3004] = true, -- Abismo Venenoso 
         [3095] = true, -- La liberación de Kith'ix
+
+
+        -- Dungeons / Mazmorras
+        -- [####] = true, -- Thraegar's Stand -- NEW PENDIENTE ID
+        -- [2811] = true, -- Bancal del Magister
+        -- [2874] = true, -- Cavernas de Maisara     
+        -- [2451] = true, -- Uldaman: Legado de Tyr
+        -- [2284] = true, -- Cavernas Sanguinas
+        -- [1841] = true, -- Catacumbas Putrefactas
+        -- [1195] = true, -- Puerto de Hierro
+        -- [725] = true, -- El Núcleo Pétreo
+
+        -- -- Raid / Incursiones
+        -- [####] = true, -- The Worldcore -- NEW PENDIENTE ID
+        -- [####] = true, -- The Gearhold -- NEW PENDIENTE ID
     },
 
 }
