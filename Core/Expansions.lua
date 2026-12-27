@@ -6,18 +6,8 @@ TR.Expansions = {}
 -- Options.lua only renders these entries; instance membership stays in Instances.lua.
 TR.Expansions.Entries = {
     { key = "WORLD", labelKey = "worldMenu" },
-    { key = "CLASSIC", label = "Classic" },
-    { key = "TBC", label = "The Burning Crusade" },
-    { key = "WOTLK", label = "Wrath of the Lich King" },
-    { key = "CATACLYSM", label = "Cataclysm" },
-    { key = "MOP", label = "Mists of Pandaria" },
-    { key = "WOD", label = "Warlords of Draenor" },
-    { key = "LEGION", label = "Legion" },
-    { key = "BFA", label = "Battle for Azeroth" },
-    { key = "SHADOWLANDS", label = "Shadowlands" },
-    { key = "DRAGONFLIGHT", label = "Dragonflight" },
-    { key = "TWW", label = "The War Within" },
-    { key = "MIDNIGHT", label = "Midnight" },
+    { key = "OLD_CONTENT", labelKey = "oldContent" },
+    { key = "CURRENT_EXPANSION", labelKey = "currentExpansion" },
     { key = "CURRENT_SEASON", labelKey = "currentSeason" },
 }
 

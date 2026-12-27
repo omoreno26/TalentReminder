@@ -12,18 +12,8 @@ TR.Defaults = {
     showVaultLootSpec = true,
 
     expansions = {
-        CLASSIC = true,
-        TBC = true,
-        WOTLK = true,
-        CATACLYSM = true,
-        MOP = true,
-        WOD = true,
-        LEGION = true,
-        BFA = true,
-        SHADOWLANDS = true,
-        DRAGONFLIGHT = true,
-        TWW = true,
-        MIDNIGHT = true,
+        OLD_CONTENT = true,
+        CURRENT_EXPANSION = true,
         CURRENT_SEASON = true,
     },
 

@@ -94,7 +94,21 @@ eventFrame:RegisterEvent("READY_CHECK")
 eventFrame:SetScript("OnEvent", function(_, event, arg1)
     if event == "ADDON_LOADED" and arg1 == addonName then
         TalentReminderDB = TalentReminderDB or {}
+
+        -- Migrate the previous expansion setting before applying defaults.
+        local expansions = TalentReminderDB.expansions
+        if type(expansions) == "table" and expansions.CURRENT_EXPANSION == nil then
+            expansions.CURRENT_EXPANSION = expansions.MIDNIGHT
+        end
+
         TR:CopyDefaults(TR.Defaults, TalentReminderDB)
+
+        -- Remove obsolete expansion settings.
+        for key in pairs(TalentReminderDB.expansions) do
+            if TR.Defaults.expansions[key] == nil then
+                TalentReminderDB.expansions[key] = nil
+            end
+        end
 
         TR.Reminder:Initialize()
         TR.Options:Initialize()

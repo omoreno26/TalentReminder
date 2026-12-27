@@ -346,7 +346,7 @@ local function BuildExpansionMenu()
     expansionMenuFrame = CreateFrame("Frame", nil, panel, "BackdropTemplate")
     expansionMenuFrame:SetFrameStrata("TOOLTIP")
     expansionMenuFrame:SetPoint("TOPLEFT", expansionDropdown, "BOTTOMLEFT", 0, -2)
-    expansionMenuFrame:SetSize(260, 378)
+    expansionMenuFrame:SetSize(260, 18 + (#expansionEntries + 1) * 24)
     expansionMenuFrame:SetBackdrop({
         bgFile = "Interface\\DialogFrame\\UI-DialogBox-Background",
         edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",

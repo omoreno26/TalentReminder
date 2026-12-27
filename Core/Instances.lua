@@ -5,8 +5,9 @@ TR.Instances = {}
 -- InstanceIDs grouped by expansion.
 -- Some IDs intentionally exist in more than one expansion when an instance was reworked.
 TR.Instances.ByExpansion = {
-    -- Classic
-    CLASSIC = {
+    -- Old Content / Contenido Antiguo
+    OLD_CONTENT = {
+        -- Classic 
         -- Dungeons / Mazmorras
         [33] = true, -- Castillo de Colmillo Oscuro
         [34] = true, -- Las Mazmorras
@@ -35,10 +36,8 @@ TR.Instances.ByExpansion = {
         [509] = true, -- Ruinas de Ahn'Qiraj
         [531] = true, -- Templo de Ahn'Qiraj
         [2792] = true, -- Profundidades de Roca Negra
-    },
-
-    -- The Burning Crusade
-    TBC = {
+    
+        -- The Burning Crusade
         -- Dungeons / Mazmorras
         [269] = true, -- La Ciénaga Negra
         [540] = true, -- Las Salas Arrasadas
@@ -66,10 +65,8 @@ TR.Instances.ByExpansion = {
         [534] = true, -- La Batalla del Monte Hyjal        
         [564] = true, -- Templo Oscuro        
         [580] = true, -- Meseta de La Fuente del Sol
-    },
-
-    -- Wrath of the Lich King
-    WOTLK = {
+    
+        -- Wrath of the Lich King    
         -- Dungeons / Mazmorras
         [574] = true, -- Fortaleza de Utgarde
         [575] = true, -- Pináculo de Utgarde
@@ -98,10 +95,8 @@ TR.Instances.ByExpansion = {
         [631] = true, -- Ciudadela de la Corona de Hielo
         [649] = true, -- Prueba del Cruzado
         [724] = true, -- El Sagrario Rubí
-    },
-
-    -- Cataclysm
-    CATACLYSM = {
+    
+        -- Cataclysm    
         -- Dungeons / Mazmorras
         [33] = true, -- Castillo de Colmillo Oscuro
         [36] = true, -- Minas de la Muerte
@@ -124,11 +119,9 @@ TR.Instances.ByExpansion = {
         [671] = true, -- El Bastión del Crepúsculo
         [754] = true, -- Trono de los Cuatro Vientos
         [720] = true, -- Tierras de Fuego
-        [967] = true, -- Alma de Dragón
-    },
+        [967] = true, -- Alma de Dragón        
 
-    -- Mists of Pandaria
-    MOP = {
+        -- Mists of Pandaria
         -- Dungeons / Mazmorras
         [959] = true, -- Monasterio del Shadopan
         [960] = true, -- Templo del Dragón de Jade
@@ -146,10 +139,8 @@ TR.Instances.ByExpansion = {
         [996] = true, -- Veranda de la Primavera Eterna
         [1098] = true, -- Solio del Trueno
         [1136] = true, -- Asedio de Orgrimmar
-    },
 
-    -- Warlords of Draenor
-    WOD = {
+        -- Warlords of Draenor
         -- Dungeons / Mazmorras
         [1175] = true, -- Minas Machacasangre
         [1176] = true, -- Cementerio de Sombraluna
@@ -164,10 +155,8 @@ TR.Instances.ByExpansion = {
         [1228] = true, -- Ogrópolis
         [1205] = true, -- Fundición Roca Negra
         [1448] = true, -- Ciudadela del Fuego Infernal
-    },
-
-    -- Legion
-    LEGION = {
+    
+        -- Legion
         -- Dungeons / Mazmorras
         [1456] = true, -- Ojo de Azshara
         [1458] = true, -- Guarida de Neltharion
@@ -189,10 +178,8 @@ TR.Instances.ByExpansion = {
         [1648] = true, -- Prueba del Valor
         [1676] = true, -- Tumba de Sargeras
         [1712] = true, -- Antorus, el Trono Ardiente
-    },
-
-    -- Battle for Azeroth
-    BFA = {
+        
+        -- Battle for Azeroth
         -- Dungeons / Mazmorras
         [1594] = true, -- VETA MADRE
         [1754] = true, -- Fuerte Libre
@@ -212,10 +199,8 @@ TR.Instances.ByExpansion = {
         [2096] = true, -- Crisol de Tormentas
         [2164] = true, -- Palacio Eterno
         [2217] = true, -- Ny'alotha, Ciudad del Despertar
-    },
-
-    -- Shadowlands
-    SHADOWLANDS = {
+    
+        -- Shadowlands
         -- Dungeons / Mazmorras
         [2284] = true, -- Cavernas Sanguinas
         [2285] = true, -- Agujas de Ascensión
@@ -231,10 +216,8 @@ TR.Instances.ByExpansion = {
         [2296] = true, -- Castillo de Nathria
         [2450] = true, -- Sagrario de Dominación
         [2481] = true, -- Sepulcro de los Primeros
-    },
-
-    -- Dragonflight
-    DRAGONFLIGHT = {
+    
+        -- Dragonflight
         -- Dungeons / Mazmorras
         [2451] = true, -- Uldaman: Legado de Tyr
         [2515] = true, -- Cámara Azur
@@ -250,10 +233,8 @@ TR.Instances.ByExpansion = {
         [2522] = true, -- Cámara de las Encarnaciones
         [2549] = true, -- Amirdrassil, la Esperanza del Sueño
         [2569] = true, -- Aberrus, el Crisol Ensombrecido
-    },
-
-    -- The War Within
-    TWW = {
+    
+        -- The War Within    
         -- Dungeons / Mazmorras
         [2648] = true, -- El Grajero
         [2649] = true, -- Priorato de la Llama Sagrada
@@ -292,7 +273,7 @@ TR.Instances.ByExpansion = {
     },
 
     -- Midnight
-    MIDNIGHT = {
+    CURRENT_EXPANSION = {
         -- Dungeons / Mazmorras
         [2805] = true, -- Aguja Brisaveloz
         [2811] = true, -- Bancal del Magister
