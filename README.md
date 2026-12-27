@@ -4,7 +4,7 @@
 
 **Talent Reminder** es un addon para World of Warcraft que ayuda a gestionar tus talentos mediante recordatorios configurables, accesos rápidos para cambiar de especialización y avisos sobre la especialización de botín del Gran Cofre.
 
-El addon permite elegir de forma independiente **Mundo**, las distintas **expansiones** y la **Temporada actual**. También puede mostrar recordatorios durante un Ready Check, añadir botones para cambiar rápidamente de especialización desde la ventana de talentos y mostrar la especialización de botín seleccionada al abrir el Gran Cofre.
+El addon permite elegir de forma independiente **Mundo**, **Contenido antiguo**, la **expansión actual** y la **Temporada actual**. También puede mostrar recordatorios durante un Ready Check, añadir botones para cambiar rápidamente de especialización desde la ventana de talentos y mostrar la especialización de botín seleccionada al abrir el Gran Cofre.
 
 ### ¿Cómo funciona?
 
@@ -13,7 +13,8 @@ Cuando el jugador cambia de zona o entra en una instancia, Talent Reminder compr
 Si el jugador no está en Mundo, el addon obtiene la `instanceID` actual y comprueba si pertenece a alguno de los grupos activados.
 
 - **Mundo:** muestra el aviso al entrar en el mundo si está activado.
-- **Expansiones:** cada expansión puede activarse o desactivarse de forma independiente.
+- **Contenido antiguo:** incluye las instancias configuradas de expansiones anteriores.
+- **Expansión actual:** incluye las instancias configuradas de la expansión vigente (Midnight).
 - **Temporada actual:** es un grupo independiente que permite incluir instancias de la rotación actual aunque originalmente pertenezcan a otra expansión.
 - Una misma `instanceID` puede pertenecer a más de un grupo. El aviso se muestra si al menos uno de esos grupos está activado.
 - Si la instancia no pertenece a ningún grupo activado, no se muestra el aviso.
@@ -28,31 +29,31 @@ En las opciones hay un desplegable **Expansiones** con los siguientes grupos:
 
 - Todas
 - Mundo
-- Classic
-- The Burning Crusade
-- Wrath of the Lich King
-- Cataclysm
-- Mists of Pandaria
-- Warlords of Draenor
-- Legion
-- Battle for Azeroth
-- Shadowlands
-- Dragonflight
-- The War Within
-- Midnight
+- Contenido antiguo
+- Midnight (expansión actual)
 - Temporada actual
 
 **Todas** activa o desactiva todos los grupos, incluido Mundo y Temporada actual.
 
-Por defecto, todas las expansiones y Temporada actual están activadas. Mundo está desactivado por defecto.
+Cada grupo puede activarse o desactivarse de forma independiente. Por defecto, Contenido antiguo, la expansión actual y Temporada actual están activados. Mundo está desactivado por defecto.
+
+El desplegable muestra el nombre de la expansión vigente (Midnight), definido mediante la clave `currentExpansion` de los locales. Su altura se ajusta al número de opciones.
 
 ### Temporada actual
 
 Temporada actual no representa una expansión. Es un grupo adicional pensado para las instancias que forman parte de la temporada vigente.
 
-Esto permite, por ejemplo, tener una expansión antigua desactivada y seguir recibiendo el aviso en una de sus mazmorras si esa mazmorra también está incluida en Temporada actual.
+Esto permite, por ejemplo, tener Contenido antiguo desactivado y seguir recibiendo el aviso en una de sus mazmorras si esa mazmorra también está incluida en Temporada actual.
 
-Las `instanceID` de este grupo se mantienen en `Core/Instances.lua`, igual que las de las expansiones.
+Las `instanceID` de este grupo se mantienen en `Core/Instances.lua`, igual que las de Contenido antiguo y la expansión actual.
+
+### Configuración guardada
+
+Al actualizar el addon, se conservan las preferencias de los grupos vigentes y se añaden los valores predeterminados que falten. La preferencia anterior de `MIDNIGHT` se migra a `CURRENT_EXPANSION` si esta última aún no existe. Las claves obsoletas de expansiones se eliminan automáticamente de `TalentReminderDB.expansions`. Si `OLD_CONTENT` no existe, se activa por defecto.
+
+### Mantenimiento del contenido
+
+Los grupos de instancias se mantienen manualmente en `Core/Instances.lua`. Cuando llegue una nueva expansión, se trasladarán las instancias de `CURRENT_EXPANSION` a `OLD_CONTENT`, se añadirán las nuevas instancias a `CURRENT_EXPANSION` y se actualizará el nombre de `currentExpansion` en los siete locales. La rotación de `CURRENT_SEASON` se mantiene de forma independiente.
 
 ### Recordatorio de talentos
 
@@ -67,7 +68,7 @@ Es posible configurar:
 - Duración del efecto de desaparición (Fade out).
 - Posición del aviso.
 - Sonido del aviso.
-- Mundo, expansiones y Temporada actual donde debe mostrarse.
+- Mundo, Contenido antiguo, expansión actual y Temporada actual donde debe mostrarse.
 - Mostrar el aviso al realizar un Ready Check dentro de una mazmorra o banda.
 
 La posición del recordatorio puede desbloquearse y moverse directamente por la pantalla.
@@ -158,17 +159,18 @@ El inglés se carga siempre como idioma base. Si falta alguna clave en una tradu
 ### Estructura interna
 
 - `Bootstrap.lua`: crea el espacio compartido del addon y la función de traducción.
-- `Core/Defaults.lua`: contiene la configuración predeterminada.
-- `Core/Expansions.lua`: define los grupos seleccionables y su orden en la interfaz: Mundo, expansiones y Temporada actual.
-- `Core/Instances.lua`: contiene las `instanceID` agrupadas por expansión/Temporada actual y la lógica para comprobar instancias y Mundo.
+- `TalentReminder.lua`: inicializa el addon, gestiona los eventos y realiza la migración y limpieza de las SavedVariables.
+- `Core/Defaults.lua`: contiene la configuración predeterminada y las claves válidas de los grupos.
+- `Core/Expansions.lua`: define los grupos seleccionables y su orden en la interfaz: Mundo, Contenido antiguo, expansión actual y Temporada actual.
+- `Core/Instances.lua`: contiene las `instanceID` agrupadas en `OLD_CONTENT`, `CURRENT_EXPANSION` y `CURRENT_SEASON` y la lógica para comprobar instancias y Mundo.
 - `Core/Sounds.lua`: gestiona los sonidos nativos y el soporte opcional para LibSharedMedia-3.0.
 - `Core/Reminder.lua`: crea y controla el recordatorio visual.
 - `Core/SpecButtons.lua`: crea y gestiona los botones para cambiar de especialización desde la ventana de talentos.
 - `Core/VaultReminder.lua`: gestiona el aviso de especialización de botín al abrir el Gran Cofre.
-- `Options/Options.lua`: construye la interfaz de opciones.
+- `Options/Options.lua`: construye la interfaz de opciones, incluido el desplegable de altura dinámica.
 - `Tools/CopyWindow.lua`: proporciona la ventana reutilizable de texto copiable.
 - `Tools/InstanceDump.lua`: contiene las herramientas de diagnóstico utilizadas por `/tr id` y `/tr instances`.
-- `Locales/`: contiene los textos traducibles del addon.
+- `Locales/`: contiene los textos traducibles del addon, incluido el nombre de la expansión vigente (`currentExpansion`).
 
 ---
 
@@ -176,7 +178,7 @@ El inglés se carga siempre como idioma base. Si falta alguna clave en una tradu
 
 **Talent Reminder** is a World of Warcraft addon that helps manage your talents through configurable reminders, quick specialization switching, and Great Vault loot specialization notifications.
 
-The addon lets you independently select **World**, individual **expansions**, and the **Current Season**. It can also display reminders during a Ready Check, add quick specialization switch buttons to the talent window, and show your selected loot specialization when opening the Great Vault.
+The addon lets you independently select **World**, **Legacy Content**, the **current expansion**, and the **Current Season**. It can also display reminders during a Ready Check, add quick specialization switch buttons to the talent window, and show your selected loot specialization when opening the Great Vault.
 
 ### How does it work?
 
@@ -185,7 +187,8 @@ Whenever the player changes zones or enters an instance, Talent Reminder first c
 If the player is not in the World, the addon obtains the current `instanceID` and checks whether it belongs to any enabled group.
 
 - **World:** displays the reminder when entering the World if enabled.
-- **Expansions:** each expansion can be enabled or disabled independently.
+- **Legacy Content:** includes configured instances from previous expansions.
+- **Current expansion:** includes configured instances from the current expansion (Midnight).
 - **Current Season:** an independent group that can contain instances from the current rotation even when they originally belong to an older expansion.
 - The same `instanceID` can belong to more than one group. The reminder is displayed when at least one of those groups is enabled.
 - If the instance does not belong to any enabled group, no reminder is displayed.
@@ -200,31 +203,31 @@ The settings contain an **Expansions** dropdown with these groups:
 
 - All
 - World
-- Classic
-- The Burning Crusade
-- Wrath of the Lich King
-- Cataclysm
-- Mists of Pandaria
-- Warlords of Draenor
-- Legion
-- Battle for Azeroth
-- Shadowlands
-- Dragonflight
-- The War Within
-- Midnight
+- Legacy Content
+- Midnight (current expansion)
 - Current Season
 
 **All** enables or disables every group, including World and Current Season.
 
-By default, all expansions and Current Season are enabled. World is disabled by default.
+Each group can be enabled or disabled independently. By default, Legacy Content, the current expansion and Current Season are enabled. World is disabled by default.
+
+The dropdown displays the current expansion name (Midnight), defined by the `currentExpansion` locale key. Its height adjusts to the number of options.
 
 ### Current Season
 
 Current Season is not an expansion. It is an additional group intended for instances that are part of the active seasonal rotation.
 
-For example, an older expansion can be disabled while a dungeon from that expansion can still trigger the reminder when that dungeon is also included in Current Season.
+For example, Legacy Content can be disabled while a dungeon from that expansion can still trigger the reminder when that dungeon is also included in Current Season.
 
-The `instanceID` values for this group are maintained in `Core/Instances.lua`, just like the expansion groups.
+The `instanceID` values for this group are maintained in `Core/Instances.lua`, just like Legacy Content and the current expansion.
+
+### Saved settings
+
+When the addon is updated, existing preferences for valid groups are preserved and missing defaults are added. The previous `MIDNIGHT` preference is migrated to `CURRENT_EXPANSION` if the latter does not already exist. Obsolete expansion keys are automatically removed from `TalentReminderDB.expansions`. If `OLD_CONTENT` does not exist, it is enabled by default.
+
+### Content maintenance
+
+Instance groups are maintained manually in `Core/Instances.lua`. When a new expansion arrives, instances from `CURRENT_EXPANSION` are moved to `OLD_CONTENT`, new instances are added to `CURRENT_EXPANSION`, and the `currentExpansion` name is updated in all seven locales. The `CURRENT_SEASON` rotation is maintained independently.
 
 ### Talent reminder
 
@@ -239,7 +242,7 @@ You can configure:
 - Fade-out duration.
 - Reminder position.
 - Reminder sound.
-- World, expansions and Current Season where the reminder should appear.
+- World, Legacy Content, the current expansion and Current Season where the reminder should appear.
 - Whether the reminder should appear during a Ready Check inside a dungeon or raid.
 
 The reminder position can be unlocked and moved directly around the screen.
@@ -330,14 +333,15 @@ English is always loaded as the base language. If a translation is missing a key
 ### Internal structure
 
 - `Bootstrap.lua`: creates the addon's shared namespace and translation function.
-- `Core/Defaults.lua`: contains the default configuration.
-- `Core/Expansions.lua`: defines the selectable groups and their UI order: World, expansions and Current Season.
-- `Core/Instances.lua`: contains the `instanceID` values grouped by expansion/Current Season and the logic used to check instances and World.
+- `TalentReminder.lua`: initializes the addon, handles events, and migrates and cleans up SavedVariables.
+- `Core/Defaults.lua`: contains the default configuration and valid group keys.
+- `Core/Expansions.lua`: defines the selectable groups and their UI order: World, Legacy Content, the current expansion and Current Season.
+- `Core/Instances.lua`: contains the `instanceID` values grouped into `OLD_CONTENT`, `CURRENT_EXPANSION` and `CURRENT_SEASON` and the logic used to check instances and World.
 - `Core/Sounds.lua`: manages native sounds and optional LibSharedMedia-3.0 support.
 - `Core/Reminder.lua`: creates and controls the visual reminder.
 - `Core/SpecButtons.lua`: creates and manages the specialization switch buttons in the talent window.
 - `Core/VaultReminder.lua`: manages the loot specialization notification when opening the Great Vault.
-- `Options/Options.lua`: builds the settings interface.
+- `Options/Options.lua`: builds the settings interface, including the dynamically sized dropdown.
 - `Tools/CopyWindow.lua`: provides the reusable copyable text window.
 - `Tools/InstanceDump.lua`: contains the diagnostic utilities used by `/tr id` and `/tr instances`.
-- `Locales/`: contains the addon's translatable strings.
+- `Locales/`: contains the addon's translatable strings, including the current expansion name (`currentExpansion`).
